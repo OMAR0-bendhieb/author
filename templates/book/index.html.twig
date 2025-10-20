@@ -1,0 +1,46 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Hello BookController!{% endblock %}
+
+{% block body %}
+<div class="card">
+    <h1 class="page-title">Books</h1>
+    <p class="lead">List of books stored in the database.</p>
+
+    <div style="margin-bottom:12px">
+        <a class="btn" href="/book/new">Add book</a>
+    </div>
+
+    {% if books is defined and books|length > 0 %}
+        <table>
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Title</th>
+                    <th>Publication</th>
+                    <th>Author</th>
+                    <th>Enabled</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for b in books %}
+                    <tr>
+                        <td>{{ b.id }}</td>
+                        <td>{{ b.title }}</td>
+                        <td>{{ b.publicationDate ? b.publicationDate|date('Y-m-d') : '-' }}</td>
+                        <td>{{ b.author ? b.author.username : '-' }}</td>
+                        <td>{{ b.enabled ? 'Yes' : 'No' }}</td>
+                        <td>
+                            <a class="btn" href="/book/{{ b.id }}/edit">Edit</a>
+                            <a class="btn danger" href="/book/{{ b.id }}/delete">Delete</a>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <div class="muted">No books yet. Click Add book to create one.</div>
+    {% endif %}
+</div>
+{% endblock %}
